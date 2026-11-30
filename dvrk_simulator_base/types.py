@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """Validated, immutable value types shared by simulator backends."""
 
 from __future__ import annotations

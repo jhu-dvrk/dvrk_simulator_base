@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """Conversions from common immutable snapshots to ROS 2 messages."""
 
 from __future__ import annotations

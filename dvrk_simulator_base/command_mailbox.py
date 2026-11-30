@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """Bounded thread-safe command transfer from ROS callbacks to backends."""
 
 from __future__ import annotations

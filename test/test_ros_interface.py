@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 import numpy as np
 
 from dvrk_simulator_base.ros_interface import LatestSnapshot

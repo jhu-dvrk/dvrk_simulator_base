@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """Rotation conversions with explicit ROS XYZW quaternion ordering."""
 
 from __future__ import annotations

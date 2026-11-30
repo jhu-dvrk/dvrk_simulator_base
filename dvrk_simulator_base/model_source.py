@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """Locate model resources shared by simulator backends."""
 
 from __future__ import annotations

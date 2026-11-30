@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """Backend-independent multi-arm scene configuration."""
 
 from __future__ import annotations

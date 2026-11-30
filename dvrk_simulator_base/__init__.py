@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """Simulator-independent contracts and behavior for dVRK simulators."""
 
 from dvrk_arm_description import (

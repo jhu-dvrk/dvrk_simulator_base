@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """Validation and normalization for CRTK joint command messages."""
 
 from __future__ import annotations

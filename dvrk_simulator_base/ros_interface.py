@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """Backend-neutral ROS 2 CRTK arm adapter."""
 
 from __future__ import annotations

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """QoS profiles shared by CRTK ROS interfaces."""
 
 from __future__ import annotations

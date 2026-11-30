@@ -5,7 +5,7 @@ These simple URDF primitives are simulator-neutral scene assets maintained by
 geometry, and inertial properties.  The base package installs them but does
 not parse or load URDFs; each simulator backend resolves and loads the assets.
 
-All base assets are Apache-2.0.
+All base assets are MIT-licensed.
 
 - `table/table.urdf`: 600 x 400 mm work surface.
 - `tray/tray.urdf`: 220 x 160 mm open tray.
