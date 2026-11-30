@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 from dataclasses import dataclass
 import os
 from pathlib import Path

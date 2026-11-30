@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """Generate simulator-independent patient-cart RCM frame layouts."""
 
 from __future__ import annotations

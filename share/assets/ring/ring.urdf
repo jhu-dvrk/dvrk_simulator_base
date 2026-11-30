@@ -1,5 +1,6 @@
 <?xml version="1.0"?>
-<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 Johns Hopkins University -->
 <robot name="dvrk_torus_ring">
   <material name="ring_red">
     <color rgba="0.95 0.25 0.10 1.0"/>

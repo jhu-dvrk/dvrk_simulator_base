@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """Backend-neutral simulation worker loop; no ROS or engine imports."""
 
 from __future__ import annotations

@@ -1,5 +1,6 @@
 <?xml version="1.0"?>
-<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 Johns Hopkins University -->
 <robot name="dvrk_peg_board">
   <material name="plate_gray"><color rgba="0.82 0.84 0.88 1.0"/></material>
   <material name="peg_blue"><color rgba="0.22 0.42 0.72 1.0"/></material>

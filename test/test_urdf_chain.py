@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """Unit tests for UrdfChain forward kinematics and analytic Jacobian."""
 
 import numpy as np

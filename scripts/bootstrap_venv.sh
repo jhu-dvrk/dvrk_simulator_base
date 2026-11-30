@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 set -euo pipefail
 
 # Generic virtualenv bootstrap for dVRK workspace packages.

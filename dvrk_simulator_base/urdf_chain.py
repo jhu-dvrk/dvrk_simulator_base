@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """CPU forward kinematics and analytic Jacobian for a materialized URDF chain."""
 
 from __future__ import annotations

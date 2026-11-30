@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """Generate a portable rqt layout for simulator monitoring."""
 
 from __future__ import annotations

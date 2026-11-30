@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """Synchronized velocity-limited joint-space trajectories."""
 
 from __future__ import annotations

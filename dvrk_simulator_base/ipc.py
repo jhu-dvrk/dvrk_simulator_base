@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """Versioned JSON messages over a bounded, nonblocking Unix stream socket.
 
 An endpoint has one owner thread. Reliable messages stay ordered; an unsent

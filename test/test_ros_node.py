@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """Shared diagnostics count actual frontend work using measured intervals."""
 from types import SimpleNamespace
 import pytest

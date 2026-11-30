@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """Strict shared runtime fields prevent silent no-op settings."""
 from dataclasses import dataclass, field
 

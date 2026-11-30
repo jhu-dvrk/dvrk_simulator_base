@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """Common command line and startup for the ROS simulator frontends."""
 
 import argparse

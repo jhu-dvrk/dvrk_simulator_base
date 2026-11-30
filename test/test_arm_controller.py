@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """CRTK motion invariants shared by all simulator engines."""
 from types import SimpleNamespace
 

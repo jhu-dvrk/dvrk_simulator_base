@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """Plain Cartesian commands resolved against simulation-owned frame state."""
 
 from dataclasses import dataclass

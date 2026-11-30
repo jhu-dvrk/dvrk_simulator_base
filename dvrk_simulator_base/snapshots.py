@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """Immutable state snapshots passed from simulator owners to ROS threads."""
 
 from __future__ import annotations

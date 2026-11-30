@@ -1,5 +1,6 @@
 <?xml version="1.0"?>
-<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 Johns Hopkins University -->
 <robot name="dvrk_simulator_grasp_cube">
   <link name="cube">
     <inertial>

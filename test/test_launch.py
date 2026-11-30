@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """Launch overrides must preserve runtime configuration and ROS Python."""
 from pathlib import Path
 import sys

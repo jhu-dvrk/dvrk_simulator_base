@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """Launch rqt with a guard for Jazzy's ROS context shutdown race."""
 
 from functools import wraps

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """Engine-independent CRTK state, arm motion, and jaw motion handling."""
 
 import numpy as np

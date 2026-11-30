@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """Exercise real socket framing, backpressure, and the process-neutral values."""
 
 import json

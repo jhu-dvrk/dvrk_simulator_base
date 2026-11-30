@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """Small optional PyQt6 editor for the patient-cart RCM sphere layout."""
 
 from __future__ import annotations

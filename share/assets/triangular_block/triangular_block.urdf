@@ -1,4 +1,6 @@
 <?xml version="1.0" ?>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 Johns Hopkins University -->
 <robot name="triangular_block">
   <material name="blue">
     <color rgba="0.078431 0.494117 0.984313 1"/>

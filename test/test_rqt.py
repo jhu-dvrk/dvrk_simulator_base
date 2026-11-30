@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """Shutdown races are quiet; failures with an active ROS context propagate."""
 
 from types import SimpleNamespace

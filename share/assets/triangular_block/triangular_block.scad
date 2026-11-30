@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Johns Hopkins University
 // Parametric hollow triangular training block.
 // Units are metres because this geometry is consumed directly by URDF.
 $fn = 48;

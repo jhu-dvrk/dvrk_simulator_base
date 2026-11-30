@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """Convert complete simulation scenes into the Cartesian ROS frame contract."""
 
 from dataclasses import replace

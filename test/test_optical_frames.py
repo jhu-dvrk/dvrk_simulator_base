@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 import numpy as np
 from dvrk_simulator_base.cartesian_frames import optical_pose_from_view, view_pose_from_optical
 from dvrk_simulator_base.types import Pose

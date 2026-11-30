@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """Runtime selection and persistence for simulator Python interpreters."""
 
 from __future__ import annotations

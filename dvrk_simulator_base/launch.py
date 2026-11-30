@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """ROS launch construction shared by simulator and console profiles."""
 
 from dataclasses import dataclass

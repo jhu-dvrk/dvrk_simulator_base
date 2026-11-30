@@ -1,4 +1,6 @@
 <?xml version="1.0" ?>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 Johns Hopkins University -->
 <robot name="peg_board_CUHK">
   <material name="rose_gold">
     <color rgba="0.98 0.84 0.74 1"/>

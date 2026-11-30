@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """Frontend supervision of a backend process over a private Unix socket."""
 
 from __future__ import annotations

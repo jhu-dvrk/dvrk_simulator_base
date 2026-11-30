@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Johns Hopkins University
 """Expand and cache dVRK Virtual robot URDF files for simulators."""
 
 from __future__ import annotations
