@@ -3,11 +3,9 @@
 from pathlib import Path
 
 import numpy as np
+from ament_index_python.packages import get_package_share_directory
 
 from dvrk_simulator_base.scene import SceneResolver, load_scene_config
-
-
-ARM_ROOT = Path(__file__).parents[2] / "dvrk_arm_description" / "arms"
 
 
 def test_scene_resolver_lists_available_scenes_and_search_paths(tmp_path):
@@ -34,6 +32,7 @@ def test_scene_resolver_lists_available_scenes_and_search_paths(tmp_path):
 
 
 def test_scene_loads_robots_assets_and_frame_overrides(tmp_path):
+    arm_root = Path(get_package_share_directory("dvrk_arm_description")) / "arms"
     scene = tmp_path / "scene.yaml"
     scene.write_text(
         """scene:
@@ -46,7 +45,7 @@ def test_scene_loads_robots_assets_and_frame_overrides(tmp_path):
 """,
         encoding="utf-8",
     )
-    result = load_scene_config(scene, robot_config_root=ARM_ROOT)
+    result = load_scene_config(scene, robot_config_root=arm_root)
     assert result.name == "two_arms"
     assert [robot.name for robot in result.robots] == ["PSM1", "ECM"]
     np.testing.assert_allclose(result.robots[0].base_position, [0.1, 0.2, 0.3])
@@ -66,6 +65,7 @@ def test_scene_resolver_resolve_all(tmp_path):
 
 
 def test_scene_loads_multiple_scene_files(tmp_path):
+    arm_root = Path(get_package_share_directory("dvrk_arm_description")) / "arms"
     scene_robots = tmp_path / "robots.yaml"
     scene_robots.write_text(
         """scene:
@@ -89,9 +89,7 @@ def test_scene_loads_multiple_scene_files(tmp_path):
         encoding="utf-8",
     )
 
-    result = load_scene_config(
-        [scene_robots, scene_exercise], robot_config_root=ARM_ROOT
-    )
+    result = load_scene_config([scene_robots, scene_exercise], robot_config_root=arm_root)
     assert result.name == "cart+task"
     assert [robot.name for robot in result.robots] == ["PSM1"]
     assert len(result.objects) == 1
@@ -99,6 +97,7 @@ def test_scene_loads_multiple_scene_files(tmp_path):
 
 
 def test_scene_loads_included_scene_files(tmp_path):
+    arm_root = Path(get_package_share_directory("dvrk_arm_description")) / "arms"
     exercise = tmp_path / "exercise.yaml"
     exercise.write_text(
         """scene:
@@ -124,7 +123,7 @@ def test_scene_loads_included_scene_files(tmp_path):
         encoding="utf-8",
     )
 
-    result = load_scene_config(main_scene, robot_config_root=ARM_ROOT)
+    result = load_scene_config(main_scene, robot_config_root=arm_root)
     assert "main_scene" in result.name
     assert [robot.name for robot in result.robots] == ["PSM1"]
     assert len(result.objects) == 1
@@ -156,3 +155,45 @@ def test_scene_detects_circular_includes(tmp_path):
         assert "Circular scene include detected" in str(error)
     else:
         raise AssertionError("expected circular include error was not raised")
+
+
+def test_resolve_asset_uri(tmp_path):
+    from dvrk_simulator_base.scene import resolve_asset_uri
+
+    sample_file = tmp_path / "sample.urdf"
+    sample_file.touch()
+    assert resolve_asset_uri(str(sample_file)) == sample_file
+
+    uri = "package://dvrk_simulator_base/share/assets/table/table.urdf"
+    resolved = resolve_asset_uri(uri)
+    assert resolved.is_file()
+    assert resolved.name == "table.urdf"
+
+    try:
+        resolve_asset_uri("relative/path/file.urdf")
+    except ValueError as error:
+        assert "package:// URI or absolute path" in str(error)
+    else:
+        raise AssertionError("expected ValueError for relative path")
+
+    try:
+        resolve_asset_uri("package://missing_pkg_xyz/foo.urdf")
+    except ValueError as error:
+        assert "could not locate package" in str(error)
+    else:
+        raise AssertionError("expected ValueError for missing package")
+
+
+
+def test_shared_include_is_loaded_once_and_later_camera_can_disable(tmp_path):
+    arm_root = Path(get_package_share_directory("dvrk_arm_description")) / "arms"
+    (tmp_path / "common.yaml").write_text(
+        "scene: {robots: [{config: ECM.yaml}], camera: {mode: mono}}\n"
+    )
+    (tmp_path / "left.yaml").write_text("scene: {include: common.yaml}\n")
+    (tmp_path / "right.yaml").write_text("scene: {include: common.yaml}\n")
+    root = tmp_path / "root.yaml"
+    root.write_text("scene: {include: [left.yaml, right.yaml], camera: {mode: 'off'}}\n")
+    scene = load_scene_config(root, robot_config_root=arm_root)
+    assert len(scene.robots) == 1
+    assert scene.camera.mode == "off"

@@ -1,3 +1,4 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Johns Hopkins University
-tray_cubes.yaml
+scene:
+  include: tray_cubes.yaml

@@ -9,14 +9,8 @@ import numpy as np
 from .types import Pose, Twist
 
 
-# The dVRK optical convention is +X forward, +Y left, +Z up. Teleoperation
-# view coordinates use X left, Y up, Z away from the operator. This maps view
-# coordinates into the ECM optical frame and is independent of a simulator.
-_VIEW_TO_OPTICAL_ROTATION = np.array([
-    [0.0, 0.0, 1.0],
-    [1.0, 0.0, 0.0],
-    [0.0, 1.0, 0.0],
-])
+# ROS optical: right/down/forward. dVRK task/lens: left/up/forward.
+VIEW_TO_OPTICAL_ROTATION = np.diag([-1., -1., 1.])
 
 
 def compose_pose(first: Pose, second: Pose) -> Pose:
@@ -41,7 +35,7 @@ def relative_pose(pose: Pose, reference: Pose) -> Pose:
 def view_pose_from_optical(optical_pose: Pose) -> Pose:
     """Return the dVRK view pose derived from the current ECM optical FK."""
     return compose_pose(
-        optical_pose, Pose(np.zeros(3), _VIEW_TO_OPTICAL_ROTATION)
+        optical_pose, Pose(np.zeros(3), VIEW_TO_OPTICAL_ROTATION)
     )
 
 
@@ -56,11 +50,6 @@ def relative_twist(pose: Pose, twist: Twist, reference: Pose,
     return Twist(rotation @ linear, rotation @ angular)
 
 
-# Temporary private aliases ease copying tests and call sites while the new
-# package API settles. They are not compatibility imports from Isaac Sim.
-_compose_pose = compose_pose
-_inverse_pose = inverse_pose
-_relative_pose = relative_pose
-_view_pose_from_optical = view_pose_from_optical
-_relative_twist = relative_twist
-
+def optical_pose_from_view(view_pose: Pose) -> Pose:
+    """Convert a controller lens pose to the URDF ECM_optical pose."""
+    return compose_pose(view_pose, Pose(np.zeros(3), VIEW_TO_OPTICAL_ROTATION))

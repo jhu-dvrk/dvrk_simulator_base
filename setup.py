@@ -32,8 +32,12 @@ setup(
         (f"share/{package_name}/share/exercises", [
             str(path) for path in sorted(Path("share/exercises").glob("*.yaml"))
         ]),
+        (f"share/{package_name}/share/scenes", [
+            str(path) for path in sorted(Path("share/scenes").glob("*.yaml"))
+        ]),
+        (f"share/{package_name}/scripts", ["scripts/bootstrap_venv.sh"]),
     ] + asset_data_files(),
-    install_requires=["setuptools", "numpy", "PyYAML"],
+    install_requires=["setuptools", "numpy", "PyYAML", "xacro"],
     entry_points={
         "console_scripts": [
             "generate_cart_frames = dvrk_simulator_base.cart_frames:main",
@@ -42,8 +46,8 @@ setup(
         ],
     },
     zip_safe=True,
-    maintainer="dVRK maintainers",
-    maintainer_email="support@intusurg.com",
+    maintainer="Anton Deguet",
+    maintainer_email="anton.deguet@jhu.edu",
     description="Simulator-independent CRTK behavior and contracts for dVRK simulators.",
     license="MIT",
 )

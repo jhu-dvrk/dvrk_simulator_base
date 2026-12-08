@@ -1,3 +1,4 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Johns Hopkins University
-peg_board_ring.yaml
+scene:
+  include: peg_board_ring.yaml

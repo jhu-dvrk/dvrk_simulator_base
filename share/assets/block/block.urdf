@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!-- SPDX-License-Identifier: MIT -->
 <!-- Copyright (c) 2026 Johns Hopkins University -->
-<robot name="dvrk_pybullet_grasp_block">
+<robot name="dvrk_simulator_grasp_block">
   <link name="block">
     <inertial>
       <origin xyz="0 0 0" rpy="0 0 0"/>

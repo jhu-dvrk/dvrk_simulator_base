@@ -2,12 +2,7 @@
 # Copyright (c) 2026 Johns Hopkins University
 """Simulator-independent contracts and behavior for dVRK simulators."""
 
-from dvrk_arm_description import (
-    JointConfig,
-    RobotConfig,
-    load_robot_config,
-    load_robot_document,
-)
+from dvrk_arm_description import JointConfig, RobotConfig, load_robot_config, load_robot_document
 from .operating_state import CRTKOperatingState
 from .scene import SceneResolver
 from .snapshots import ArmSnapshot, OperatingStateSnapshot
